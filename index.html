@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Clone</title>
+    <style>
+      :root {
+        --bg: #fafafa;
+        --card: #ffffff;
+        --text: #262626;
+        --muted: #8e8e8e;
+        --border: #dbdbdb;
+        --accent: #0095f6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: var(--bg);
+        color: var(--text);
+      }
+
+      .app {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      .topbar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--card);
+        border: 1px solid var(--border);
+        padding: 16px 24px;
+        border-radius: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 10;
+      }
+
+      .brand {
+        font-size: 28px;
+        font-weight: 700;
+        letter-spacing: 1px;
+      }
+
+      .topbar-actions {
+        display: flex;
+        gap: 12px;
+        align-items: center;
+      }
+
+      .icon-btn {
+        border: none;
+        background: #efefef;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 20px;
+      }
+
+      .content {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 24px;
+        margin-top: 20px;
+      }
+
+      .feed {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .stories,
+      .card,
+      .sidebar-card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+      }
+
+      .stories {
+        padding: 16px;
+      }
+
+      .story-list {
+        display: flex;
+        gap: 14px;
+        overflow-x: auto;
+      }
+
+      .story {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        min-width: 72px;
+      }
+
+      .story-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+        font-size: 20px;
+      }
+
+      .story-name {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .card {
+        overflow: hidden;
+      }
+
+      .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 14px 16px;
+      }
+
+      .user {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .avatar {
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: linear-gradient(45deg, #405de6, #5851db, #833ab4);
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 700;
+      }
+
+      .user-info strong {
+        display: block;
+        font-size: 14px;
+      }
+
+      .user-info span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .post-image {
+        height: 360px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 72px;
+        color: white;
+        background: linear-gradient(135deg, #ff5f6d, #ffc371);
+      }
+
+      .card-body {
+        padding: 12px 16px 16px;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+      }
+
+      .action-group {
+        display: flex;
+        gap: 10px;
+        font-size: 22px;
+      }
+
+      .caption {
+        margin-top: 8px;
+        line-height: 1.5;
+      }
+
+      .sidebar {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .sidebar-card {
+        padding: 16px;
+      }
+
+      .sidebar-title {
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+
+      .suggestion {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .suggestion:last-child {
+        margin-bottom: 0;
+      }
+
+      .suggestion .user {
+        gap: 8px;
+      }
+
+      .follow-btn {
+        border: none;
+        background: transparent;
+        color: var(--accent);
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      @media (max-width: 900px) {
+        .content {
+          grid-template-columns: 1fr;
+        }
+
+        .sidebar {
+          order: -1;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .app {
+          padding: 10px;
+        }
+
+        .topbar {
+          padding: 12px 14px;
+        }
+
+        .brand {
+          font-size: 22px;
+        }
+
+        .post-image {
+          height: 280px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">Instagram</div>
+        <div class="topbar-actions">
+          <button class="icon-btn" aria-label="Explore">✦</button>
+          <button class="icon-btn" aria-label="Messages">💬</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <section class="feed">
+          <div class="stories">
+            <div class="story-list">
+              <div class="story">
+                <div class="story-avatar">S</div>
+                <div class="story-name">shuvam</div>
+              </div>
+              <div class="story">
+                <div class="story-avatar">A</div>
+                <div class="story-name">art</div>
+              </div>
+              <div class="story">
+                <div class="story-avatar">N</div>
+                <div class="story-name">nature</div>
+              </div>
+              <div class="story">
+                <div class="story-avatar">P</div>
+                <div class="story-name">photo</div>
+              </div>
+              <div class="story">
+                <div class="story-avatar">T</div>
+                <div class="story-name">travel</div>
+              </div>
+            </div>
+          </div>
+
+          <article class="card">
+            <div class="card-header">
+              <div class="user">
+                <div class="avatar">S</div>
+                <div class="user-info">
+                  <strong>shuvam.dev</strong>
+                  <span>New York, USA</span>
+                </div>
+              </div>
+              <span>⋯</span>
+            </div>
+            <div class="post-image">📷</div>
+            <div class="card-body">
+              <div class="actions">
+                <div class="action-group">
+                  <span>♡</span>
+                  <span>💬</span>
+                  <span>✈</span>
+                </div>
+                <span>🔖</span>
+              </div>
+              <strong>1,248 likes</strong>
+              <p class="caption"><strong>shuvam.dev</strong> Building a beautiful interface one pixel at a time ✨</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-header">
+              <div class="user">
+                <div class="avatar">A</div>
+                <div class="user-info">
+                  <strong>art_house</strong>
+                  <span>London, UK</span>
+                </div>
+              </div>
+              <span>⋯</span>
+            </div>
+            <div class="post-image">🎨</div>
+            <div class="card-body">
+              <div class="actions">
+                <div class="action-group">
+                  <span>♡</span>
+                  <span>💬</span>
+                  <span>✈</span>
+                </div>
+                <span>🔖</span>
+              </div>
+              <strong>980 likes</strong>
+              <p class="caption"><strong>art_house</strong> Colorful mood for the weekend 🌈</p>
+            </div>
+          </article>
+        </section>
+
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-title">Suggested for you</div>
+            <div class="suggestion">
+              <div class="user">
+                <div class="avatar">M</div>
+                <div class="user-info">
+                  <strong>mika</strong>
+                  <span>Follows you</span>
+                </div>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+            <div class="suggestion">
+              <div class="user">
+                <div class="avatar">J</div>
+                <div class="user-info">
+                  <strong>jess</strong>
+                  <span>New to Instagram</span>
+                </div>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+            <div class="suggestion">
+              <div class="user">
+                <div class="avatar">R</div>
+                <div class="user-info">
+                  <strong>riley</strong>
+                  <span>Popular</span>
+                </div>
+              </div>
+              <button class="follow-btn">Follow</button>
+            </div>
+          </div>
+        </aside>
+      </main>
+    </div>
+  </body>
+</html>
